@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101820"><title>NetZone Smart Fiber</title>
+<style>
+:root{--bg:#0c141b;--panel:#15212b;--panel2:#0f1a23;--line:#2c3d49;--text:#eef5f7;--muted:#9cafbb;--green:#00d3a2;--amber:#ffc267;--red:#ff6b86;--blue:#69baff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#0a151c,#101b24 60%,#0a141a);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:780px;margin:auto;padding:15px 13px 35px}.head{display:flex;align-items:center;gap:11px;margin:6px 2px 17px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#00d3a2,#087d7a);display:grid;place-items:center;color:#06231e;font-weight:950;font-size:19px}.head h1{font-size:21px;margin:0}.head small{color:var(--muted)}.tag{margin-left:auto;background:#123b34;color:#75f2d3;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:850}.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px;margin-bottom:10px}.tab{white-space:nowrap;background:#172630;border:1px solid var(--line);color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:750}.tab.active{background:#063d34;color:#77f5d8;border-color:#087f6c}.page{display:none}.page.active{display:block}.card{background:rgba(21,33,43,.97);border:1px solid var(--line);border-radius:17px;padding:16px;margin:11px 0;box-shadow:0 8px 24px #0002}.card h2{font-size:16px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:12px;line-height:1.5}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.06em;text-transform:uppercase}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}input,select{width:100%;background:#0b1720;color:var(--text);border:1px solid #354957;border-radius:10px;padding:12px;font:inherit;min-width:0}input:focus,select:focus{outline:1px solid var(--green);border-color:var(--green)}button{cursor:pointer}.btn{border:0;border-radius:11px;padding:12px 14px;font-weight:850;font-size:14px}.primary{background:var(--green);color:#06241e}.secondary{background:#243744;color:var(--text);border:1px solid #405563}.outline{background:transparent;color:var(--green);border:1px solid #078d75}.danger{background:#3a202b;color:#ff9aad;border:1px solid #693b4b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#0c1821;border:1px solid var(--line);border-radius:12px;padding:12px}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:20px;margin-top:4px}.big{font-size:29px!important;color:var(--green)}.stage{background:#101d26;border:1px solid #344957;border-radius:13px;padding:12px;margin:10px 0}.stagehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.stagehead b{font-size:13px}.remove{border:0;background:none;color:#ff9aad;font-weight:800}.stageout{margin-top:8px;padding:9px;background:#092c27;border:1px solid #145e51;border-radius:9px;color:#8df3d8;font-size:13px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#173a35;color:#75e9ce;font-size:10px;font-weight:850}.status{padding:11px;border-radius:11px;background:#102c28;border:1px solid #176153;line-height:1.5}.status.warn{background:#342a18;border-color:#70511d}.status.bad{background:#351d28;border-color:#703247}.bar{height:9px;background:#253641;border-radius:10px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--green);width:0}.tableline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #293944;font-size:13px}.tableline span{color:var(--muted)}.recommend{border-left:3px solid var(--green);padding:9px 11px;margin:9px 0;background:#102720;border-radius:0 9px 9px 0;font-size:13px;line-height:1.5}.warning{border-left-color:var(--amber);background:#2c2519}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:11px;padding:17px;line-height:1.6}
+@media(max-width:390px){main{padding:12px 9px}.card{padding:13px}.grid{gap:7px}.metric b{font-size:18px}.big{font-size:25px!important}}
+</style>
+</head>
+<body><main>
+<header class="head"><div class="logo">NZ</div><div><h1>NetZone Smart Fiber</h1><small>FTTH • EPON • GPON Engineering</small></div><span class="tag">OFFLINE TOOL</span></header>
+<nav class="tabs"><button class="tab active" data-page="planner">Power Planner</button><button class="tab" data-page="capacity">Connection Capacity</button><button class="tab" data-page="guide">Engineering Guide</button></nav>
+
+<section id="planner" class="page active">
+<div class="card"><h2>1. Main received optical power</h2>
+<div class="field"><label>Main line power at starting point (dBm)</label><input id="mainPower" type="number" step=".01" value="-15"></div>
+<div class="grid">
+<div class="field"><label>Fiber length (km)</label><input id="fiberKm" type="number" min="0" step=".1" value="0"></div>
+<div class="field"><label>Fiber loss (dB/km)</label><input id="fiberLoss" type="number" min="0" step=".01" value=".35"></div>
+<div class="field"><label>Splices (count)</label><input id="splices" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Loss per splice (dB)</label><input id="spliceLoss" type="number" min="0" step=".01" value=".10"></div>
+<div class="field"><label>Connector pairs</label><input id="connectors" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Loss per pair (dB)</label><input id="connectorLoss" type="number" min="0" step=".01" value=".30"></div>
+</div><p class="hint">Enter power measured at the actual feeder / distribution starting point. If the power meter reading already includes cable and connector losses up to this point, do not enter them again.</p></div>
+
+<div class="card"><h2>2. Build the actual splitter path <span class="pill" id="stageCount">0 STAGES</span></h2>
+<div id="stages"></div><div class="actions"><button class="btn primary" id="addStage">＋ Add splitter stage</button><button class="btn secondary" id="clearStages">Clear stages</button></div>
+<p class="hint">Add stages in fiber order. For each 30:70 / 20:80 tap, choose which branch continues to the next splitter. The branch not selected is shown as a side output in the report.</p></div>
+
+<div class="card"><h2>3. Power result at selected route</h2>
+<div class="metricgrid">
+<div class="metric"><span>Estimated final output</span><b class="big" id="finalPower">— dBm</b></div>
+<div class="metric"><span>Total path loss</span><b id="totalLoss">— dB</b></div>
+<div class="metric"><span>Margin over minimum RX</span><b id="margin">— dB</b></div>
+<div class="metric"><span>Minimum ONU RX target</span><b id="rxTarget">-25.00 dBm</b></div>
+</div><div id="assessment" class="status" style="margin-top:12px">Enter values to calculate.</div><div id="breakdown"></div></div>
+</section>
+
+<section id="capacity" class="page">
+<div class="card"><h2>4. Optical connection capacity planner</h2>
+<div class="field"><label>ONU minimum receive target (dBm)</label><input id="capacityTarget" type="number" step=".1" value="-25"></div>
+<div class="field"><label>Desired engineering reserve / margin (dB)</label><input id="reserve" type="number" step=".1" min="0" value="3"></div>
+<div class="field"><label>Existing connected customers on this PON</label><input id="existing" type="number" min="0" step="1" value="0"></div>
+<div class="field"><label>Expected port utilization (%)</label><input id="utilization" type="number" min="1" max="100" value="80"></div>
+<div class="field"><label>Splitter topology to evaluate</label><select id="topology"><option value="1:4">Single 1:4</option><option value="1:8" selected>Single 1:8</option><option value="1:16">Single 1:16</option><option value="1:32">Single 1:32</option><option value="1:64">Single 1:64</option><option value="1:4+1:8">Cascade 1:4 × 1:8</option><option value="1:4+1:16">Cascade 1:4 × 1:16</option><option value="1:8+1:8">Cascade 1:8 × 1:8</option><option value="1:8+1:16">Cascade 1:8 × 1:16</option><option value="1:4+1:4+1:4">Cascade 1:4 × 1:4 × 1:4</option></select></div>
+<button class="btn primary" style="width:100%" id="runCapacity">Calculate recommended capacity</button>
+<div id="capacityResult" style="margin-top:13px"></div>
+<p class="hint">This estimates optical split capacity and splitter port count. It does not certify OLT PON loading, bandwidth contention, ONU class compatibility, or vendor-specific optical budgets.</p></div>
+<div class="card"><h2>5. Splitter option comparison</h2><div id="comparison" class="muted">Run the capacity calculator to compare feasible splitter options.</div></div>
+</section>
+
+<section id="guide" class="page">
+<div class="card"><h2>How recommendations are calculated</h2>
+<div class="recommend">Tap splitter loss = −10 × log10(selected branch percentage ÷ 100).</div>
+<div class="recommend">PLC splitter loss uses typical planning insertion-loss values; manufacturer datasheet values should replace defaults.</div>
+<div class="recommend">Available additional optical loss = measured starting power − required ONU receive target − desired reserve − existing path losses.</div>
+<div class="recommend">Estimated port capacity = product of PLC splitter ratios. Tap ratios split optical power; they do not create PLC output ports.</div>
+<div class="recommend warning">Do not treat theoretical splitter port count as guaranteed customer capacity. Every farthest/weakest branch must meet the optical target, and OLT PON limits and bandwidth must also be checked.</div>
+<h2 style="margin-top:18px">Typical PLC insertion loss defaults</h2>
+<div class="tableline"><span>1:2</span><b>3.7 dB</b></div><div class="tableline"><span>1:4</span><b>7.2 dB</b></div><div class="tableline"><span>1:8</span><b>10.5 dB</b></div><div class="tableline"><span>1:16</span><b>13.7 dB</b></div><div class="tableline"><span>1:32</span><b>17.1 dB</b></div><div class="tableline"><span>1:64</span><b>20.5 dB</b></div>
+<p class="hint">Values are representative estimates, not guarantees. Real splitters have insertion-loss tolerances, uniformity, excess loss and wavelength-specific characteristics.</p></div>
+</section>
+<div class="card"><div class="actions"><button class="btn primary" id="copyReport">Copy report</button><button class="btn secondary" id="shareReport">Share report</button></div><p class="hint" style="margin-bottom:0">NetZone Smart Fiber • Calculations run locally on this device. No customer data is uploaded.</p></div>
+<footer>NETZONE • FTTH / EPON / GPON<br>Engineering estimate only. Verify real receive power with a calibrated optical power meter and the exact OLT / ONU specifications.</footer>
+</main>
+<script>
+const plc={"1:2":3.7,"1:4":7.2,"1:8":10.5,"1:16":13.7,"1:32":17.1,"1:64":20.5};
+const ratios=["50:50","30:70","20:80","10:90","40:60","25:75"];
+let stages=[],lastReport="";
+const $=id=>document.getElementById(id),n=id=>{let x=parseFloat($(id).value);return Number.isFinite(x)?x:0},f=x=>Number(x).toFixed(2);
+function addStage(type="ratio"){stages.push({type,ratio:"30:70",branch:"first",plcType:"1:4",loss:7.2,port:1});renderStages()}
+function renderStages(){
+ $("stageCount").textContent=stages.length+" STAGE"+(stages.length===1?"":"S");let root=$("stages");root.innerHTML="";
+ if(!stages.length)root.innerHTML='<p class="hint">No splitters added. Add the first splitter stage.</p>';
+ stages.forEach((s,i)=>{let d=document.createElement("div");d.className="stage";
+ d.innerHTML=`<div class="stagehead"><b>STAGE ${i+1} — ${s.type==="ratio"?"TAP / RATIO":"PLC SPLITTER"}</b><button class="remove" data-remove="${i}">Remove ×</button></div>
+ <div class="field"><label>Splitter type</label><select data-i="${i}" data-k="type"><option value="ratio" ${s.type==="ratio"?"selected":""}>Tap ratio (30:70, 20:80…)</option><option value="plc" ${s.type==="plc"?"selected":""}>PLC splitter (1:N)</option></select></div>
+ ${s.type==="ratio"?`<div class="grid"><div class="field"><label>Tap ratio</label><select data-i="${i}" data-k="ratio">${ratios.map(x=>`<option ${x===s.ratio?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>Branch continued</label><select data-i="${i}" data-k="branch"><option value="first" ${s.branch==="first"?"selected":""}>${s.ratio.split(":")[0]}% branch</option><option value="second" ${s.branch==="second"?"selected":""}>${s.ratio.split(":")[1]}% branch</option></select></div></div>`:
+ `<div class="grid"><div class="field"><label>PLC ratio</label><select data-i="${i}" data-k="plcType">${Object.keys(plc).map(x=>`<option ${x===s.plcType?"selected":""}>${x}</option>`).join("")}</select></div><div class="field"><label>Output port</label><select data-i="${i}" data-k="port">${Array.from({length:parseInt(s.plcType.split(":")[1])},(_,j)=>`<option value="${j+1}" ${s.port===j+1?"selected":""}>Port ${j+1}</option>`).join("")}</select></div></div><div class="field"><label>Actual insertion loss (dB) — editable</label><input type="number" step=".01" data-i="${i}" data-k="loss" value="${s.loss}"></div>`}
+ <div class="stageout" id="out${i}">Calculating output…</div>`;root.appendChild(d)});
+ root.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("change",e=>{let i=+e.target.dataset.i,k=e.target.dataset.k,v=e.target.value,s=stages[i];if(k==="loss")v=parseFloat(v)||0;if(k==="port")v=parseInt(v);s[k]=v;if(k==="type"){if(v==="plc"){s.plcType="1:4";s.loss=7.2;s.port=1}else{s.ratio="30:70";s.branch="first"}}if(k==="ratio"&&s.branch==="first")s.branch="first";if(k==="plcType"){s.loss=plc[v];s.port=1}renderStages()}));
+ root.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{stages.splice(+b.dataset.remove,1);renderStages()});calculate();
+}
+function calculate(){
+ let p=n("mainPower"),fiber=n("fiberKm")*n("fiberLoss"),splice=n("splices")*n("spliceLoss"),conn=n("connectors")*n("connectorLoss"),pre=fiber+splice+conn,loss=pre,lines=[{name:"Main measured input",p,loss:0}];
+ p-=pre;if(pre)lines.push({name:"Fiber / splice / connector loss",p,loss:pre});
+ stages.forEach((s,i)=>{let l,desc;if(s.type==="ratio"){let a=s.ratio.split(":").map(Number),pct=s.branch==="second"?a[1]:a[0];l=-10*Math.log10(pct/100);desc=`${s.ratio} tap — ${pct}% branch`}else{l=s.loss;desc=`PLC ${s.plcType}, port ${s.port}`}p-=l;loss+=l;lines.push({name:`Stage ${i+1}: ${desc}`,p,loss:l});$("out"+i)&&($("out"+i).textContent=`Selected branch output: ${f(p)} dBm • stage loss ${f(l)} dB`)});
+ let target=n("capacityTarget"),reserve=n("reserve"),margin=p-target;
+ $("finalPower").textContent=f(p)+" dBm";$("totalLoss").textContent=f(loss)+" dB";$("margin").textContent=f(margin)+" dB";$("rxTarget").textContent=f(target)+" dBm";
+ $("margin").style.color=margin<0?"var(--red)":margin<3?"var(--amber)":"var(--green)";
+ let a=$("assessment");a.className="status"+(margin<0?" bad":margin<reserve?" warn":"");
+ a.innerHTML=margin<0?"<b>CRITICAL:</b> Estimated power is below the configured ONU receive target. Do not add more split loss on this route.":margin<reserve?"<b>WARNING:</b> Power is above target but below the desired reserve. Test the actual farthest branch.":"<b>PASS:</b> Estimated power meets the configured target and reserve on this selected route.";
+ $("breakdown").innerHTML='<h2 style="margin:17px 0 5px">Power at each stage</h2>'+lines.map(x=>`<div class="tableline"><span>${x.name}${x.loss?" (−"+f(x.loss)+" dB)":""}</span><b>${f(x.p)} dBm</b></div>`).join("");
+ lastReport=`NETZONE SMART FIBER REPORT\nMain input: ${f(n("mainPower"))} dBm\n${lines.map(x=>x.name+": "+f(x.p)+" dBm").join("\n")}\nTotal path loss: ${f(loss)} dB\nFinal estimated power: ${f(p)} dBm\nONU receive target: ${f(target)} dBm\nMargin: ${f(margin)} dB`;
+}
+function candidate(top,available){let parts=top.split("+"),loss=parts.reduce((a,x)=>a+plc[x],0),ports=parts.reduce((a,x)=>a*parseInt(x.split(":")[1]),1);return{top,loss,ports,ok:loss<=available}}
+function runCapacity(){
+ calculate();let p=n("mainPower"),pre=n("fiberKm")*n("fiberLoss")+n("splices")*n("spliceLoss")+n("connectors")*n("connectorLoss");
+ let routeLoss=pre+stages.reduce((a,s)=>a+(s.type==="ratio"?-10*Math.log10((s.branch==="second"?Number(s.ratio.split(":")[1]):Number(s.ratio.split(":")[0]))/100):s.loss),0);
+ let available=p-n("capacityTarget")-n("reserve")-routeLoss;
+ let options=["1:2","1:4","1:8","1:16","1:32","1:64","1:4+1:8","1:4+1:16","1:8+1:8","1:8+1:16","1:4+1:4+1:4"].map(x=>candidate(x,available)).sort((a,b)=>a.loss-b.loss);
+ let chosen=options.filter(x=>x.ok).sort((a,b)=>b.ports-a.ports)[0],existing=n("existing"),util=Math.max(1,Math.min(100,n("utilization")))/100;
+ let box=$("capacityResult");
+ if(available<0){box.innerHTML=`<div class="status bad"><b>No additional splitter loss budget available.</b><br>Current path already uses more loss than the selected receive target and reserve allow. Improve the optical path before adding customers.</div>`}
+ else if(!chosen){box.innerHTML=`<div class="status warn"><b>Insufficient optical budget for even the smallest listed PLC splitter.</b><br>Available extra loss: ${f(available)} dB. Consider a shorter route, lower-loss components, a different split point or a suitable active design.</div>`}
+ else{
+ let practical=Math.floor(chosen.ports*util),remaining=Math.max(0,practical-existing);
+ box.innerHTML=`<div class="metricgrid"><div class="metric"><span>Available extra splitter loss</span><b>${f(available)} dB</b></div><div class="metric"><span>Suggested topology</span><b>${chosen.top}</b></div><div class="metric"><span>Theoretical output ports</span><b>${chosen.ports}</b></div><div class="metric"><span>Planning ports at ${f(util*100)}%</span><b>${practical}</b></div><div class="metric"><span>Existing customers</span><b>${existing}</b></div><div class="metric"><span>Estimated spare connections</span><b class="${remaining>0?"good":"warn"}">${remaining}</b></div></div>
+ <div class="recommend" style="margin-top:12px"><b>Recommendation:</b> Based on the entered optical budget, ${chosen.top} is the highest-port listed topology that fits the selected target and reserve using default PLC loss estimates. Verify the farthest output with a power meter before connecting customers.</div>`;
+ }
+ $("comparison").innerHTML=options.map(o=>`<div class="tableline"><span>${o.top} • ${o.ports} theoretical ports • ${f(o.loss)} dB</span><b style="color:${o.ok?"var(--green)":"var(--red)"}">${o.ok?"Within budget":"Exceeds budget"}</b></div>`).join("");
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===b.dataset.page));if(b.dataset.page==="capacity")runCapacity()});
+$("addStage").onclick=()=>addStage();$("clearStages").onclick=()=>{stages=[];renderStages()};
+["mainPower","fiberKm","fiberLoss","splices","spliceLoss","connectors","connectorLoss","capacityTarget","reserve"].forEach(id=>$(id).addEventListener("input",()=>{calculate();if($("capacityResult").innerHTML)runCapacity()}));
+["existing","utilization","topology"].forEach(id=>$(id).addEventListener("change",runCapacity));
+$("runCapacity").onclick=runCapacity;
+async function copy(){try{await navigator.clipboard.writeText(lastReport);alert("Report copied")}catch(e){alert(lastReport)}}
+$("copyReport").onclick=copy;$("shareReport").onclick=async()=>{if(navigator.share){try{await navigator.share({title:"NetZone Fiber Report",text:lastReport})}catch(e){}}else copy()};
+addStage("ratio");stages[0].ratio="30:70";stages[0].branch="first";addStage("plc");stages[1].plcType="1:4";stages[1].loss=7.2;renderStages();runCapacity();
+</script></body></html>
